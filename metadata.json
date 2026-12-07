@@ -1,0 +1,6 @@
+{
+  "name": "Kuwait Marble & Tiles",
+  "description": "Luxury marble, natural stone, tile installation, and bathroom finishing services in Kuwait.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

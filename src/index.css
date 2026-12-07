@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --surface-canvas: #FAF9F6;
+    --surface-card: #FFFFFF;
+    --surface-obsidian: #0B0B0C;
+    --surface-obsidian-soft: #151517;
+    --ink-primary: #111111;
+    --ink-secondary: #525252;
+    --gold-accent: #B89146;
+    --gold-accent-bright: #D4AF63;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[lang="ar"] body {
+    font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html[lang="ur"] body {
+    font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', sans-serif;
+    line-height: 1.9;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    font-weight: 700;
+  }
+
+  html[lang="ur"] .font-display {
+    font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', sans-serif;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.marble-surface {
+  background-color: #FAF9F6;
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(184, 145, 70, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 78%, rgba(17, 17, 17, 0.035) 0%, transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
