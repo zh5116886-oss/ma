@@ -103,8 +103,11 @@ async function startServer() {
   // Serve uploaded media safely
   app.use('/uploads', express.static(UPLOADS_DIR, {
     maxAge: '7d',
-    fallthrough: false,
   }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ok: true});
+  });
 
   // Get public site config
   app.get('/api/site', (_req, res) => {
@@ -274,8 +277,13 @@ async function startServer() {
   });
 
   // Vite middleware in dev, static serving in production
-  const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
+  const distDir = path.join(__dirname, 'dist');
+  const hasDistBuild = fs.existsSync(path.join(distDir, 'index.html'));
+  const isDev =
+    process.env.KMT_DEV_MODE === '1' ||
+    (!hasDistBuild && process.env.NODE_ENV !== 'production');
+
+  if (isDev) {
     const {createServer: createViteServer} = await import('vite');
     const vite = await createViteServer({
       server: {middlewareMode: true},
@@ -283,9 +291,8 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.join(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('/{*splat}', (_req, res) => {
+    app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

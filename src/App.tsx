@@ -81,7 +81,20 @@ export default function App() {
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2500);
     } catch {
-      setCopiedShare(false);
+      const textarea = document.createElement('textarea');
+      textarea.value = shareUrl;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopiedShare(true);
+        setTimeout(() => setCopiedShare(false), 2500);
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
   };
 
